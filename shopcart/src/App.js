@@ -4,12 +4,13 @@ import { products } from "./products";
 import Navbar from "./navbar";
 import "./App.css";
 
-// Parent Class Component containing state data and quantity handlers
+// Parent Class Component containing state data, quantity handlers, and sorting method
 class App extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      products: products
+      products: products,
+      sortType: "normal"
     };
   }
 
@@ -35,6 +36,23 @@ class App extends Component {
     }
   };
 
+  handleSort = (e) => {
+    const rawVal = e.target ? e.target.value : e;
+    const sortType = String(rawVal).toLowerCase();
+    const sortedProducts = [...this.state.products];
+
+    if (sortType === "lowest") {
+      sortedProducts.sort((a, b) => a.price - b.price);
+    } else if (sortType === "highest") {
+      sortedProducts.sort((a, b) => b.price - a.price);
+    } else {
+      // Normal: default arrangement by id number in ascending order
+      sortedProducts.sort((a, b) => a.id - b.id);
+    }
+
+    this.setState({ products: sortedProducts, sortType: rawVal });
+  };
+
   render() {
     // Chaining map and reduce to compute total quantity
     const totalQuantity = this.state.products
@@ -46,6 +64,8 @@ class App extends Component {
         <Navbar
           products={this.state.products}
           totalQuantity={totalQuantity}
+          sortType={this.state.sortType}
+          onSort={this.handleSort}
           onIncrement={this.handleIncrement}
           onDecrement={this.handleDecrement}
         />

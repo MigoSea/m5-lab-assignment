@@ -26,6 +26,8 @@ function Navbar(props) {
         <Route exact path="/">
           <DisplayProducts
             products={props.products}
+            sortType={props.sortType}
+            onSort={props.onSort}
             onIncrement={props.onIncrement}
             onDecrement={props.onDecrement}
           />

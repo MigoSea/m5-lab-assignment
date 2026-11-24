@@ -15,10 +15,28 @@ function DisplayProducts(props) {
 
   return (
     <main className="container my-4">
+      {/* Sorting Dropdown */}
+      <div className="d-flex justify-content-center align-items-center my-4">
+        <label htmlFor="sortPrice" className="mr-2 mb-0">
+          Sort Price By:
+        </label>
+        <select
+          id="sortPrice"
+          className="form-control-sm"
+          value={props.sortType || "normal"}
+          onChange={props.onSort}
+        >
+          <option value="normal">Normal</option>
+          <option value="lowest">Lowest</option>
+          <option value="highest">Highest</option>
+        </select>
+      </div>
+
+      {/* Product List */}
       {props.products.map((product) => (
         <section key={product.id} className="product-item py-4 border-bottom">
           <h5 className="product-title font-weight-bold mb-3">
-            {product.desc}
+            {product.desc} <span className="text-danger">${product.price}</span>
           </h5>
           <div className="d-flex align-items-center">
             <div className="product-image-container mr-5">
